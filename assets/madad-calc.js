@@ -35,7 +35,7 @@
   var MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
   var nis = function (v) { return '₪' + v.toLocaleString('he-IL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   var num = function (s) { return parseFloat(String(s).replace(/[^\d.]/g, '')) || 0; };
-  var D = null;
+  var D = null, LAST = '';   // LAST: המדד האחרון שפורסם — החודש האחרון בקובץ (לא חודש הייחוס, ref)
 
   function opts(sel, list) { sel.innerHTML = list.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join(''); }
   function label(k) { var p = k.split('-'); return MONTHS[+p[1] - 1] + ' ' + p[0]; }
@@ -44,6 +44,7 @@
 
   function setup(d) {
     D = d;
+    LAST = Object.keys(d.f).sort().pop();
     var now = new Date(), days = [], months = MONTHS.map(function (n, i) { return [i + 1, n]; }), years = [];
     for (var i = 1; i <= 31; i++) days.push([i, i]);
     for (var y = now.getFullYear(); y >= 1990; y--) years.push([y, y]);
@@ -55,7 +56,7 @@
   // בכל מעבר: חודש הסיום — לפי חודש: המדד האחרון שפורסם; לפי תאריך: היום
   function setMode(monthly) {
     MONTHLY = monthly;
-    var now = new Date(), ref = D.ref.split('-');
+    var now = new Date(), ref = LAST.split('-');
     $('md').classList.toggle('md-monthly', monthly);
     [].forEach.call(document.querySelectorAll('#mdMode button'), function (b) { b.setAttribute('aria-pressed', String((b.dataset.mode === 'm') === monthly)); });
     $('mdModeTxt').textContent = monthly
@@ -75,8 +76,8 @@
     if (!(a in D.f) || !(b in D.f)) {
       $('mdOut').hidden = true;
       var miss = !(a in D.f) ? a : b;
-      $('mdWarn').textContent = miss > D.ref
-        ? 'המדד של ' + label(miss) + ' עוד לא פורסם. המדד האחרון שפורסם: ' + label(D.ref) + '.'
+      $('mdWarn').textContent = miss > LAST
+        ? 'המדד של ' + label(miss) + ' עוד לא פורסם. המדד האחרון שפורסם: ' + label(LAST) + '.'
         : MONTHLY ? 'המחשבון מתחיל במדד ינואר 1990.' : 'המחשבון מתחיל במדד ינואר 1990 — כלומר מתאריך 16.2.1990.';
       return;
     }
@@ -87,7 +88,7 @@
     $('chg').textContent = (ch >= 0 ? 'עלייה של ' : 'ירידה של ') + Math.abs(ch).toFixed(2) + '%';
     $('chg').className = ch >= 0 ? 'md-up' : 'md-down';
     $('fac').textContent = k.toFixed(5);
-    $('latest').textContent = label(D.ref);
+    $('latest').textContent = label(LAST);
   }
 
   fetch(BASE + 'madad.json').then(function (r) { return r.json(); }).then(setup);
