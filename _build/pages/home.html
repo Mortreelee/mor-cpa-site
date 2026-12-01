@@ -15,9 +15,9 @@
   </div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow">החזרי מס · פרישה וקיבוע זכויות · דוחות שנתיים</p>
+      <p class="hero-title">רואת חשבון</p>
       <h1>
-        <span class="hero-brand">YOURS</span>
+        <span class="hero-brand">מור גל אוחנה</span>
         <span class="hero-tag">יותר מהכסף שלך, <span class="grad">נשאר אצלך.</span></span>
       </h1>
       <p class="hero-sub">כל מה שקשור למס, פשוט, דיגיטלי ובגובה העיניים.</p>
@@ -32,10 +32,18 @@
 
       <ul class="trust">
         <li><strong>דיגיטלי</strong><span>מכל מקום בארץ</span></li>
-        <li><strong>רו״ח מוסמכת</strong><span>בכל תיק</span></li>
+        <li><strong>עדכון בוואטסאפ</strong><span>בכל שלב</span></li>
         <li><strong>שקיפות מלאה</strong><span>בכל שלב</span></li>
       </ul>
     </div>
+
+    <!-- התמונה של מור: במחשב משמאל לטקסט, בטלפון עיגול מעל "רואת חשבון" -->
+    <figure class="hero-photo">
+      <picture>
+        <source media="(max-width:980px)" srcset="assets/mor-face.jpg">
+        <img src="assets/mor.jpg" alt="מור גל אוחנה, רואת חשבון" width="720" height="900">
+      </picture>
+    </figure>
   </div>
 </section>
 
@@ -44,7 +52,7 @@
 <section class="section" id="what">
   <div class="wrap">
     <div class="section-head center">
-      <p class="kicker">YOURS</p>
+      <p class="kicker">השירותים שלנו</p>
       <h2>מה אנחנו עושים בשבילך?</h2>
       <p class="sub">מהשכר הראשון ועד הפרישה, מטפלים בכל מה שבין הכסף שלך לרשות המסים.</p>
     </div>
@@ -165,80 +173,6 @@
         <p>מגישים לרשות המסים, עוקבים אחרי ההתקדמות ומעדכנים אותך בכל שלב.</p>
       </li>
     </ol>
-  </div>
-</section>
-
-<!-- ========== ABOUT ========== -->
-<section class="section section-alt" id="about">
-  <div class="wrap grid-2">
-    <div class="section-head">
-      <p class="kicker">אודות</p>
-      <h2>מאחורי הדיגיטל יש ליווי מקצועי.</h2>
-
-        <!-- גרף חי שמצויר בקוד — עמודות עולות, קו צמיחה וטבעות שמתמלאות.
-             האנימציה מתחילה רק כשהגרף נכנס למסך (script.js) -->
-        <div class="tech-stage about-chart" aria-hidden="true">
-          <svg class="tech-chart" viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="barMint" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#7DF5CB"/><stop offset="1" stop-color="#2FE3A6" stop-opacity=".25"/>
-              </linearGradient>
-              <linearGradient id="barGold" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#FFD98A"/><stop offset="1" stop-color="#F2C14E" stop-opacity=".25"/>
-              </linearGradient>
-              <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="3.5" result="b"/>
-                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-            </defs>
-
-            <g class="bars" filter="url(#glow)">
-              <rect x="20"  y="150" width="22" height="50"  rx="4" fill="url(#barMint)" style="--i:0"/>
-              <rect x="58"  y="120" width="22" height="80"  rx="4" fill="url(#barGold)" style="--i:1"/>
-              <rect x="96"  y="136" width="22" height="64"  rx="4" fill="url(#barMint)" style="--i:2"/>
-              <rect x="134" y="90"  width="22" height="110" rx="4" fill="url(#barGold)" style="--i:3"/>
-              <rect x="172" y="104" width="22" height="96"  rx="4" fill="url(#barMint)" style="--i:4"/>
-              <rect x="210" y="50"  width="22" height="150" rx="4" fill="url(#barGold)" style="--i:5"/>
-              <rect x="248" y="25"  width="22" height="175" rx="4" fill="url(#barMint)" style="--i:6"/>
-            </g>
-
-            <path class="trend" filter="url(#glow)" pathLength="100"
-                  d="M14 132 C40 118, 52 100, 69 104 S98 122, 112 116 S136 74, 150 72 S176 86, 190 82 S214 40, 228 36 S258 18, 292 6"
-                  fill="none" stroke="#7DF5CB" stroke-width="3" stroke-linecap="round"/>
-            <path class="arrow" filter="url(#glow)" d="M280 4 L294 5 L289 18"
-                  fill="none" stroke="#7DF5CB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-
-            <g class="rings" filter="url(#glow)">
-              <circle cx="360" cy="70"  r="24" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="6"/>
-              <circle class="ring r1" cx="360" cy="70"  r="24" fill="none" stroke="#2FE3A6" stroke-width="6" stroke-linecap="round" pathLength="100" transform="rotate(-90 360 70)"/>
-              <circle cx="360" cy="150" r="24" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="6"/>
-              <circle class="ring r2" cx="360" cy="150" r="24" fill="none" stroke="#F2C14E" stroke-width="6" stroke-linecap="round" pathLength="100" transform="rotate(-90 360 150)"/>
-            </g>
-
-            <line x1="10" y1="200.5" x2="282" y2="200.5" stroke="rgba(255,255,255,.12)"/>
-          </svg>
-        </div>
-    </div>
-    <div class="prose">
-      <p>
-        <strong>YOURS</strong> נולדה מרעיון פשוט: שעניינים של מס יהיו קלים, ברורים ונעימים, לשכירים, לפנסיונרים ולפורשים.
-        ראינו כמה כסף נשאר מאחור רק בגלל תהליכים מסורבלים, והחלטנו לבנות דרך אחרת.
-      </p>
-      <p>
-        הטכנולוגיה חוסכת לך את השיחות המתישות והבירוקרטיה. הטיפול עצמו נעשה בליווי
-        רו״ח עם ותק של שנים בתחום — מקצועיות ויסודיות עד הפרט האחרון.
-      </p>
-      <p>
-        אנחנו מאמינים בשקיפות מלאה ובגובה העיניים: מסבירים מה נבדק, מה נמצא ומה הלאה,
-        בלי הבטחות ריקות.
-      </p>
-      <ul class="values">
-        <li><strong>שקיפות</strong><span>יודעים בכל שלב מה קורה בתיק</span></li>
-        <li><strong>דיוק</strong><span>כל שנה נבדקת לעומק לפני הגשה</span></li>
-        <li><strong>זמינות</strong><span>מענה מהיר בוואטסאפ</span></li>
-      </ul>
-      <a class="link-arrow" href="#contact">נדבר? <span aria-hidden="true">←</span></a>
-    </div>
   </div>
 </section>
 
