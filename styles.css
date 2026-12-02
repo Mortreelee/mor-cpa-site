@@ -646,9 +646,19 @@ a.what:hover h3{ color:var(--accent); }
     url("assets/atzmaim.jpg") left center / cover no-repeat,
     var(--bg);
 }
+/* עמוד המחשבונים: המחשבון והגרפים משמאל, הכותרת צמודה לימין (במקום ממורכזת) */
+.bg-machshevon{
+  background:
+    linear-gradient(90deg, rgba(7,11,13,.15) 0%, rgba(7,11,13,.3) 35%, rgba(7,11,13,.78) 55%, rgba(7,11,13,.94) 72%, var(--bg) 100%),
+    linear-gradient(180deg, transparent 72%, var(--bg) 100%),
+    url("assets/machshevon.jpg") left center / cover no-repeat,
+    var(--bg);
+}
+.page-hero.bg-machshevon .kc-head{ max-width:var(--maxw); margin-inline:auto; text-align:start; }
+.page-hero.bg-machshevon .kc-head > *{ max-width:640px; }
 /* בטלפון הטקסט על כל הרוחב — מחשיכים את כל התמונה */
 @media (max-width:760px){
-  .bg-prisha, .bg-dochot, .bg-atzmaim{
+  .bg-prisha, .bg-dochot, .bg-atzmaim, .bg-machshevon{
     background:
       linear-gradient(180deg, rgba(7,11,13,.78), rgba(7,11,13,.9) 70%, var(--bg)),
       var(--bg-img) center / cover no-repeat,
@@ -657,6 +667,7 @@ a.what:hover h3{ color:var(--accent); }
   .bg-prisha{ --bg-img:url("assets/prisha.jpg"); }
   .bg-dochot{ --bg-img:url("assets/dochot.jpg"); }
   .bg-atzmaim{ --bg-img:url("assets/atzmaim.jpg"); }
+  .bg-machshevon{ --bg-img:url("assets/machshevon.jpg"); }
   /* עצמאים: מחשיכים פחות, כדי שלחיצת הידיים תיראה גם בטלפון */
   .bg-atzmaim{
     background:
