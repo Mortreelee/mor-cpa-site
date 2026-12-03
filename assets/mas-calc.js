@@ -51,12 +51,17 @@
 
   /* ---------- יישוב מוטב, סעיף 11 ----------
      periods: [[היום בשנה שבו התקופה מתחילה, שיעור %, תקרה שנתית], ...] — מתוך לוח הניכויים של אותה שנה.
-     בכל תקופה: שיעור × ההכנסה של התקופה, עד התקרה של התקופה (שתיהן לפי מספר הימים). */
+     בכל תקופה: שיעור × ההכנסה של התקופה, עד התקרה של התקופה. החלוקה לפי חודשים (הוראת ביצוע 5/2022).
+     תקופה שמתחילה באמצע חודש (רק ב-2020, 17.6) — עדיין לפי ימים. */
+  function yearPart(day, year) {                                    // החלק מהשנה שעבר לפני היום הזה
+    var days = (year % 4 === 0) ? 366 : 365;
+    var d = new Date(Date.UTC(year, 0, day));
+    return d.getUTCDate() === 1 ? (day > days ? 12 : d.getUTCMonth()) / 12 : (day - 1) / days;
+  }
   function townCredit(periods, annualIncome, year) {
-    var days = (year % 4 === 0) ? 366 : 365, c = 0;
+    var c = 0;
     for (var i = 0; i < periods.length; i++) {
-      var end = i + 1 < periods.length ? periods[i + 1][0] - 1 : days;
-      var f = (end - periods[i][0] + 1) / days;
+      var f = (i + 1 < periods.length ? yearPart(periods[i + 1][0], year) : 1) - yearPart(periods[i][0], year);
       c += periods[i][1] / 100 * Math.min(annualIncome * f, periods[i][2] * f);
     }
     return c;
@@ -83,12 +88,14 @@
     return p;
   }
 
-  // תואר ראשון (נקודה) או שני (חצי), ס' 40ג. סיום 2014–2022: שנה אחת; מ-2023: עד 3 / 2 שנים
-  function degreePts(kind, fin, y) {
+  // תואר ראשון (נקודה) או שני (חצי), ס' 40ג.
+  // סיום מ-2023: opt = מספר שנות הלימוד, עד 3 / 2 (ברירת מחדל: המקסימום).
+  // סיום 2014–2022: שנה אחת לפי בחירה, opt = 1 (השנה שאחרי הסיום, ברירת מחדל) או 2 (השנה שאחריה)
+  function degreePts(kind, fin, y, opt) {
     if (!fin) return 0;
     var v = kind === 'ba' ? 1 : 0.5, n = kind === 'ba' ? 3 : 2;
-    if (fin >= 2023) return y > fin && y <= fin + n ? v : 0;
-    if (fin >= 2014) return y === fin + 1 ? v : 0;
+    if (fin >= 2023) return y > fin && y <= fin + Math.min(n, opt || n) ? v : 0;
+    if (fin >= 2014) return y === fin + (opt === 2 ? 2 : 1) ? v : 0;
     return 0;
   }
 
@@ -183,6 +190,18 @@
   opts($('ma'), yearList(2010, LAST, 'אין'));
   opts($('relY'), yearList(2015, LAST, 'אין'));
   opts($('relM'), MONTHS.map(function (n, i) { return [i + 1, n]; }));
+  // השדה שמתחת לתואר: מ-2023 — כמה שנים למדת; 2014–2022 — באיזו שנה לקבל את הנקודה
+  function degreeOpt(kind) {
+    var fin = +$(kind).value, sel = $(kind + 'Opt'), max = kind === 'ba' ? 3 : 2;
+    $(kind + 'Row').hidden = !(fin >= 2014);
+    if (fin >= 2023) {
+      $(kind + 'Lbl').textContent = 'כמה שנים למדת לתואר?';
+      opts(sel, max === 3 ? [[3, '3 ומעלה'], [2, '2'], [1, '1']] : [[2, '2 ומעלה'], [1, '1']]);
+    } else if (fin >= 2014) {
+      $(kind + 'Lbl').textContent = 'באיזו שנה לקבל את ההטבה?';
+      opts(sel, [[1, fin + 1], [2, fin + 2]]);
+    }
+  }
   var touched = false;   // אחרי שמשתמשים בפירוט, השדה "נקודות זיכוי" מתעדכן ממנו
 
   function addKid(by) {
@@ -210,7 +229,7 @@
       kids += v;
       r.querySelector('em').textContent = age < 0 ? 'עוד לא נולד/ה' : age > 18 ? 'מעל 18' : '+' + fmt(v) + ' · גיל ' + age;
     });
-    var ba = degreePts('ba', +$('ba').value, year), ma = degreePts('ma', +$('ma').value, year);
+    var ba = degreePts('ba', +$('ba').value, year, +$('baOpt').value), ma = degreePts('ma', +$('ma').value, year, +$('maOpt').value);
     var tag = function (on, v) { return !on ? '' : v ? '+' + fmt(v) : 'לא בשנה זו'; };
     $('baPts').textContent = tag($('ba').value, ba);
     $('maPts').textContent = tag($('ma').value, ma);
@@ -226,7 +245,8 @@
     render();
   }
   $('addKid').addEventListener('click', function () { addKid(year - 3); points(); });
-  ['ba', 'ma', 'relY', 'relM', 'relFull'].forEach(function (id) { $(id).addEventListener('change', points); });
+  ['ba', 'ma'].forEach(function (id) { $(id).addEventListener('change', function () { degreeOpt(id); }); });   // לפני points
+  ['ba', 'ma', 'baOpt', 'maOpt', 'relY', 'relM', 'relFull'].forEach(function (id) { $(id).addEventListener('change', points); });
   $('extra').addEventListener('input', points);
 
   /* ---------- יישוב מגורים ---------- */
