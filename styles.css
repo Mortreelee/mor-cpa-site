@@ -1132,6 +1132,20 @@ body.bot-on-screen .wa-float{ opacity:0; visibility:hidden; pointer-events:none;
   .hero-photo img{ border-radius:17px; object-position:50% 18%; }
   .hero-copy{ min-width:0; max-width:100%; }
 }
+
+/* YOURS ענק כחלק מהרקע של הפתיח: על כל הרוחב, בראש הפתיח, מאחורי התמונה והטקסט.
+   אותו סגנון כמו YOURS הגדול בתחתית האתר, עם נגיעה של מנטה. */
+.hero-yours{
+  position:absolute; left:50%; top:28px; transform:translateX(-50%);
+  direction:ltr; white-space:nowrap; user-select:none;
+  font-size:clamp(7rem, 31vw, 30rem); font-weight:900; line-height:.8; letter-spacing:-.055em;
+  background:linear-gradient(180deg, rgba(255,255,255,.13) 0%, rgba(47,227,166,.06) 60%, rgba(47,227,166,0) 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+/* בטלפון: מאחורי התמונה, בראש הפתיח, כדי שיראו אותו כבר במסך הראשון */
+@media (max-width:980px){
+  .hero-yours{ top:22px; transform:translateX(-50%); font-size:34vw; }
+}
 @media (max-width:520px){
   .hero-title{ font-size:1.32rem; gap:.45em; }
 }
