@@ -151,8 +151,10 @@
           name: d.get('name') || '',
           phone: d.get('phone') || '',
           email: d.get('email') || '',
-          message: contactMessage(d),
-          botcheck: d.get('company') || ''   // מלכודת ספאם
+          // הטלפון נכנס גם לגוף ההודעה, כי הסקריפט בגוגל שם במייל רק את השדה message
+          message: 'טלפון: ' + (d.get('phone') || '') + (contactMessage(d) ? '\n' + contactMessage(d) : ''),
+          // מלכודת ספאם. השם hp_x ולא company, כדי ש־Chrome לא ימלא אותו במילוי אוטומטי
+          botcheck: d.get('hp_x') || ''
         })
           .then(function () {
             // במקום השדות — הודעת תודה שממלאת את כל הריבוע (באותו גובה, בלי קפיצה)
