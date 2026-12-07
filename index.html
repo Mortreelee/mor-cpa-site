@@ -83,7 +83,6 @@
 </header>
 
 <main id="main">
-
 <!-- ========== HERO ========== -->
 <section class="hero hero-tech" id="top">
   <!-- רקע הפתיח: תמונת הזרימה בתזוזה איטית, על כל הרוחב (בלי חלקיקי אור — הוסרו לבקשתה) -->
@@ -103,10 +102,37 @@
         מחליפים עבודה, פורשים, או שהגיע הזמן לדוח השנתי? אנחנו בודקים, מחשבים,
         מגישים ועוקבים, ואתם מקבלים עדכון בוואטסאפ בכל שלב.
       </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#contact">דברו איתנו</a>
-        <a class="btn btn-ghost" href="#what">מה אנחנו עושים</a>
-      </div>
+
+      <!-- טופס פנייה קצר בפתיח (תצוגה מקדימה, 7.12.2026). נשלח לאותו סקריפט כמו הטופס בתחתית;
+           הנושא נכנס לשדה message (script.js). העיצוב — לתיאום עם מעצב YOURS. -->
+      <form class="form hero-form" id="heroForm" name="hero-contact" method="POST">
+        <p class="hero-form-title">שיחת היכרות קצרה וללא התחייבות.</p>
+        <p class="hp"><label>אל תמלאו שדה זה <input name="company" tabindex="-1" autocomplete="off"></label></p>
+        <!-- שתי שורות: שם + טלפון, ואז נושא + שליחה. אימייל — רק בטופס שבתחתית (באישורה, 7.12.2026) -->
+        <div class="hf-grid">
+          <div class="field">
+            <label for="h-name">שם מלא</label>
+            <input id="h-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="h-phone">טלפון</label>
+            <input id="h-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label for="h-topic">במה נוכל לעזור?</label>
+            <select id="h-topic" name="topic">
+              <option value="" selected>בחירה</option>
+              <option>החזר מס</option>
+              <option>פרישה וקיבוע זכויות</option>
+              <option>דוח שנתי</option>
+              <option>אחר</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" type="submit">שליחה</button>
+        </div>
+        <p class="form-note">הפרטים משמשים רק לטיפול בפנייה שלך.</p>
+      </form>
+      <p class="hero-more"><a class="link-arrow" href="#what">מה אנחנו עושים <span aria-hidden="true">←</span></a></p>
 
       <ul class="trust">
         <li><strong>ליווי אישי</strong><span>מכירים אותך ואת התיק</span></li>

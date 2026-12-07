@@ -118,8 +118,19 @@
      והמבקר נשאר בעמוד ומקבל אישור. בלי כתובת — נפתח וואטסאפ
      עם הפרטים מוכנים, כך שאף פנייה לא הולכת לאיבוד.
   --------------------------------------------------------------- */
-  var form = document.getElementById('contactForm');
-  var note = document.getElementById('formNote');
+  /* שני טפסים: בפתיח (heroForm, נושא מרשימה) ובתחתית (contactForm, טקסט חופשי).
+     הנושא נשלח בתוך השדה message, כך שהשרת לא צריך שינוי. */
+  function contactMessage(d) {
+    var topic = d.get('topic') || '';
+    var msg = d.get('message') || '';
+    return topic ? ('נושא: ' + topic + (msg ? ' · ' + msg : '')) : msg;
+  }
+  ['contactForm', 'heroForm'].forEach(function (id) {
+    setupContactForm(document.getElementById(id));
+  });
+
+  function setupContactForm(form) {
+  var note = form && form.querySelector('.form-note');
 
   if (form && note) {
     var defaultNote = note.textContent;
@@ -140,7 +151,7 @@
           name: d.get('name') || '',
           phone: d.get('phone') || '',
           email: d.get('email') || '',
-          message: d.get('message') || '',
+          message: contactMessage(d),
           botcheck: d.get('company') || ''   // מלכודת ספאם
         })
           .then(function () {
@@ -185,7 +196,7 @@
         'שם: ' + (data.get('name') || ''),
         'טלפון: ' + (data.get('phone') || ''),
         'אימייל: ' + (data.get('email') || '—'),
-        'הודעה: ' + (data.get('message') || '—')
+        'הודעה: ' + (contactMessage(data) || '—')
       ];
 
       window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
@@ -198,5 +209,6 @@
         note.className = 'form-note';
       }, 7000);
     });
+  }
   }
 })();
