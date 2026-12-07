@@ -23,7 +23,7 @@
     cp: 242,             // שווי נקודת זיכוי לחודש
     minPension: 5306     // קצבה מזערית — תנאי להיוון
   };
-  var kOff     = (Y.kHon * Y.ceiling * Y.rateBase) / (32 * Y.grantCap); // חוזר 2/2013 §4.2.3, לא 1.35 קבוע
+  var kOff     = 1.35;   // המקדם — כמו מדריך 161ד וכלי קיבוע הזכויות (החלטת מור, 7.12.2026). הנוסחה בחוזר 2/2013 §4.2.3 נותנת 1.3502
   var basket   = Y.ceiling * Y.rate * Y.kHon;                            // סל הפטור
   var floorCap = Y.ceiling * Y.rateBase * Y.kHon;                        // הקיזוז המרבי — רצפת 35%
 
