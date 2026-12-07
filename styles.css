@@ -668,6 +668,14 @@ a.what:hover h3{ color:var(--accent); }
     url("assets/atzmaim.jpg") left center / cover no-repeat,
     var(--bg);
 }
+/* כמה עולה קיבוע זכויות: ידיים חותמות משמאל, הטקסט מימין (תמונה משלו, לא של עמוד הפרישה) */
+.bg-alut-kibua{
+  background:
+    linear-gradient(90deg, rgba(7,11,13,.1) 0%, rgba(7,11,13,.3) 30%, rgba(7,11,13,.78) 50%, rgba(7,11,13,.94) 66%, var(--bg) 100%),
+    linear-gradient(180deg, rgba(7,11,13,.35) 0%, transparent 22%, transparent 72%, var(--bg) 100%),
+    url("assets/alut-kibua.jpg") left center / cover no-repeat,
+    var(--bg);
+}
 /* עמוד המחשבונים: המחשבון והגרפים משמאל, הכותרת צמודה לימין (במקום ממורכזת) */
 .bg-machshevon{
   background:
@@ -680,7 +688,7 @@ a.what:hover h3{ color:var(--accent); }
 .page-hero.bg-machshevon .kc-head > *{ max-width:640px; }
 /* בטלפון הטקסט על כל הרוחב — מחשיכים את כל התמונה */
 @media (max-width:760px){
-  .bg-prisha, .bg-dochot, .bg-atzmaim, .bg-machshevon{
+  .bg-prisha, .bg-dochot, .bg-atzmaim, .bg-machshevon, .bg-alut-kibua{
     background:
       linear-gradient(180deg, rgba(7,11,13,.78), rgba(7,11,13,.9) 70%, var(--bg)),
       var(--bg-img) center / cover no-repeat,
@@ -690,6 +698,7 @@ a.what:hover h3{ color:var(--accent); }
   .bg-dochot{ --bg-img:url("assets/dochot.jpg"); }
   .bg-atzmaim{ --bg-img:url("assets/atzmaim.jpg"); }
   .bg-machshevon{ --bg-img:url("assets/machshevon.jpg"); }
+  .bg-alut-kibua{ --bg-img:url("assets/alut-kibua.jpg"); }
   /* עצמאים: מחשיכים פחות, כדי שלחיצת הידיים תיראה גם בטלפון */
   .bg-atzmaim{
     background:
