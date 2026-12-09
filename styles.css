@@ -1436,6 +1436,9 @@ body.has-chatbot .wa-float{ bottom:92px; }
 }
 
 .sc-calc{ text-align:center; margin:14px 0 0; }
+/* קישור המחשבון: החץ נשאר צמוד למילה האחרונה גם כשהקישור נשבר לשתי שורות */
+.sc-calc .link-arrow{ display:inline; }
+.sc-calc .link-arrow span{ display:inline-block; }
 .kc-hero{ padding-bottom:clamp(20px,3vw,36px); }
 
 /* ---------- עמוד המחשבונים (/machshevon/) ---------- */
