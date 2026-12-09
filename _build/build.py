@@ -96,6 +96,7 @@ PAGES = [
 # התפריט העליון.
 NAV = [
     ("hechzer-mas/", "החזרי מס"),
+    ("tiyum-mas/", "תיאום מס"),
     ("prisha/", "פרישה וקיבוע זכויות"),
     ("dochot/", "דוחות שנתיים"),
     ("atzmaim/", "עצמאים"),
@@ -103,6 +104,64 @@ NAV = [
 ]
 
 WA_ICON = (BUILD / "wa-icon.svg").read_text(encoding="utf-8").strip()
+
+# ---------- סימון מובנה לגוגל (JSON-LD) ----------
+# בדף הבית: מי העסק (בלי כתובת). בשאר העמודים: פירורי לחם (בית › פרישה › העמוד).
+# CRUMB = השם הקצר של כל עמוד בפירורי הלחם; עמוד שלא ברשימה מקבל את הכותרת עד " · " או " — ".
+CRUMB = {
+    "hechzer-mas/": "החזרי מס",
+    "prisha/": "פרישה וקיבוע זכויות",
+    "prisha/alut-kibua/": "כמה עולה קיבוע זכויות",
+    "prisha/prisa-doch-shnati/": "דוח שנתי למי שפרס מענק פרישה",
+    "prisha/gidul-ptor/": "הפטור על הפנסיה גדל ב־2027",
+    "tiyum-mas/": "תיאום מס לשנת 2027",
+    "dochot/": "דוחות שנתיים",
+    "atzmaim/": "עצמאים",
+    "machshevon/": "מחשבונים",
+    "pratiut/": "מדיניות פרטיות",
+}
+BUSINESS = {
+    "@context": "https://schema.org",
+    "@type": "AccountingService",
+    "@id": DOMAIN + "#business",
+    "name": "YOURS by Mor Gal Ohana",
+    "alternateName": "מור גל אוחנה, רואת חשבון",
+    "url": DOMAIN,
+    "image": DOMAIN + "assets/home.jpg",
+    "telephone": "+972-52-548-6486",
+    "areaServed": {"@type": "Country", "name": "ישראל"},
+    "inLanguage": "he",
+    "knowsAbout": ["החזרי מס", "מיסוי פרישה", "קיבוע זכויות", "תיאום מס",
+                   "דוחות שנתיים", "עצמאים"],
+}
+
+
+def crumb_name(p):
+    if p["path"] in CRUMB:
+        return CRUMB[p["path"]]
+    return p["title"].split(" · ")[0].split(" — ")[0]
+
+
+def schema(page):
+    import json
+    if not page["path"]:
+        data = BUSINESS
+    else:
+        by_path = {p["path"]: p for p in PAGES}
+        parts = page["path"].strip("/").split("/")
+        items = [{"name": "בית", "item": DOMAIN}]
+        for i in range(1, len(parts) + 1):
+            path = "/".join(parts[:i]) + "/"
+            if path in by_path:          # למשל bdika/ — אין עמוד, מדלגים
+                items.append({"name": crumb_name(by_path[path]), "item": DOMAIN + path})
+        data = {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [dict({"@type": "ListItem", "position": n}, **it)
+                                for n, it in enumerate(items, 1)],
+        }
+    return ('<script type="application/ld+json">\n'
+            + json.dumps(data, ensure_ascii=False, indent=1) + "\n</script>")
 
 
 def wa_link(text):
@@ -128,6 +187,7 @@ def render(page):
         "{{title}}": page["title"],
         "{{desc}}": page["desc"],
         "{{path}}": page["path"],
+        "{{schema}}": schema(page),
         "{{scripts}}": (f'\n<script src="{root}assets/bot.js"></script>' if page.get("bot") else "")
                        + (f'\n<script src="{root}assets/{page["js"]}"></script>' if page.get("js") else ""),
     }.items():

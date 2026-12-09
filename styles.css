@@ -542,6 +542,9 @@ p{ margin:0 0 1em; }
 .what h3{ font-size:1.3rem; margin-bottom:10px; }
 .what p{ color:var(--ink-2); font-size:.98rem; margin:0; }
 .what .link-arrow{ margin-top:auto; padding-top:16px; }
+/* קישור ארוך שנשבר לשתי שורות: החץ נשאר צמוד למילה האחרונה */
+.what .link-arrow{ display:block; }
+.what .link-arrow span{ display:inline-block; }
 
 /* כרטיס שהוא קישור (בדף הבית) */
 a.what{ text-decoration:none; color:inherit; }
