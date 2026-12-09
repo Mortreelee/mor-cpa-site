@@ -1,0 +1,127 @@
+<!-- ========== עמוד: הפטור על הפנסיה גדל ב־2027 ==========
+     הטקסט: C:\git\מיסוי\more-marketing\טיוטה-עמוד-גידול-פטור.md ("הטקסט לעמוד"), מילה במילה.
+     פתיח בלי תמונה (תמונה משלו — אצל מעצב YOURS). לעדכן ב־2028: 9,430, 471, 57.5/62.5/67, 22.5/27.5. -->
+<style>
+  .ak h2{ font-size:clamp(1.45rem,2.6vw,1.9rem); margin:0 0 16px; }
+  .ak p{ margin:0 0 14px; }
+  .ak ul, .ak ol{ color:var(--ink-2); font-size:1.05rem; margin:0 0 16px; padding-inline-start:1.3em; display:grid; gap:8px; }
+  .ak li::marker{ color:var(--accent); font-weight:700; }
+  .ak a:not(.btn){ color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+  .ak .ak-note{ font-size:.9rem; color:var(--ink-3); margin-top:22px; }
+</style>
+
+<!-- ========== פתיח ========== -->
+<section class="page-hero has-bg bg-gidul-ptor">
+  <div class="wrap page-hero-inner">
+   <div>
+    <p class="eyebrow">פרישה וקיבוע זכויות</p>
+    <h1>עשיתם קיבוע זכויות? <span class="grad">הפטור שלכם גדל בינואר</span></h1>
+    <p class="lede">
+      מינואר 2027 חלק גדול יותר מהפנסיה שלכם פטור ממס: הפטור גדל ב־5%. בדקו כאן כמה זה אצלכם.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://wa.me/972525486486" target="_blank" rel="noopener">שאלו אותנו בוואטסאפ</a>
+    </div>
+   </div>
+  </div>
+</section>
+
+<!-- ========== מחשבון גידול הפטור (assets/gidul-calc.js) ========== -->
+<section class="section kc-section" id="calc">
+  <div class="wrap gc-wrap">
+    <div class="section-head center">
+      <h2>כמה הפטור שלכם היום?</h2>
+    </div>
+    <div class="gc" id="gp">
+      <div class="gc-in">
+        <div class="gc-field">
+          <label class="gc-lbl" for="gpYear">באיזו שנה הגעתם לגיל הזכאות?</label>
+          <div class="gc-date"><select id="gpYear"></select></div>
+        </div>
+        <div class="gc-field">
+          <label class="gc-lbl" for="gpPct">אחוז הפטור באישור הקיבוע</label>
+          <div class="gc-date"><input id="gpPct" type="text" inputmode="decimal" placeholder="למשל 30" autocomplete="off"></div>
+        </div>
+      </div>
+      <div class="gc-out" aria-live="polite">
+        <p class="gp-err" id="gpErr" role="alert"></p>
+        <div class="gc-when">
+          <div><small>אחוז הפטור ב־2026</small><b id="gpP2026">—</b><small id="gpN2026"></small></div>
+          <div><small>אחוז הפטור ב־2027</small><b id="gpP2027">—</b><small id="gpN2027"></small></div>
+        </div>
+      </div>
+    </div>
+    <p class="kc-assume">
+      המחשבון מניח שבטופס 161ד סומן שההגדלות ילכו לקצבה, ומתאים למי שהגיע לגיל הזכאות מ־2012. הסכום בשקלים לפי תקרה של 9,430 ₪ בחודש.
+    </p>
+  </div>
+</section>
+<style>
+  /* מחשבון גידול הפטור — על בסיס עיצוב מחשבון גיל הפרישה (.gc) */
+  #gp .gc-date select, #gp .gc-date input{ font:inherit; font-size:1.05rem; font-weight:600; color:var(--ink); padding:9px 14px; border-radius:12px;
+    background:rgba(0,0,0,.3); border:1px solid var(--line-2); color-scheme:dark; }
+  #gp .gc-date input{ width:9em; direction:rtl; }
+  #gp .gc-date input:focus, #gp .gc-date select:focus{ outline:none; border-color:var(--accent); }
+  #gp .gc-when{ margin-top:0; }
+  #gp .gc-when b{ color:var(--accent); font-size:1.6rem; }
+  #gp .gc-when small[id]{ margin-top:4px; color:var(--ink-2); }
+  .gp-err{ color:#FF8A7A; font-weight:500; margin:0 0 16px; }
+  .gp-err:empty{ display:none; }
+</style>
+
+<!-- ========== כמה בכסף ========== -->
+<section class="section">
+  <div class="wrap narrow prose ak">
+    <h2>כמה זה בכסף?</h2>
+    <p>הפנסיה שלכם גבוהה מהסכום הפטור? עוד כ־471 ₪ ממנה בכל חודש יהיו פטורים ממס. כמה זה חוסך? תלוי בשיעור המס שלכם. למשל, מי שמגיע למדרגת מס של 20% יחסוך כ־94 ₪ בחודש.</p>
+  </div>
+</section>
+
+<!-- ========== למי ========== -->
+<section class="section section-alt">
+  <div class="wrap narrow prose ak">
+    <h2>למי זה נוגע?</h2>
+    <p>לכל מי שעשה קיבוע זכויות, וגם למי שקיבל רק את "הפטור הנוסף" (טופס 161ח).</p>
+    <p><strong>שימו לב:</strong> בטופס 161ד בחרתם לאן תלך ההגדלה.</p>
+    <ul>
+      <li><strong>לקצבה:</strong> הפטור החודשי גדל.</li>
+      <li><strong>לפי היחס:</strong> רק חלק מגיע לקצבה.</li>
+      <li><strong>להיוון:</strong> הקצבה לא משתנה.</li>
+    </ul>
+    <p>לא זוכרים? שלחו לנו את האישור.</p>
+  </div>
+</section>
+
+<!-- ========== איך בודקים ========== -->
+<section class="section">
+  <div class="wrap narrow prose ak">
+    <h2>איך בודקים שהפטור עודכן?</h2>
+    <p>בתלוש של ינואר 2027 השוו את הסכום הפטור לזה של דצמבר. לא עלה? מניסיוננו, הרבה פעמים צריך תיאום מס כדי שזה יתעדכן. <a href="{{root}}tiyum-mas/">תיאום מס לשנת 2027</a></p>
+    <p>המשלם ניכה יותר מדי מס? אפשר לבקש החזר בדוח שנתי, עד שש שנים אחורה.</p>
+  </div>
+</section>
+
+<!-- ========== בלי קיבוע ========== -->
+<section class="section section-alt">
+  <div class="wrap narrow prose ak">
+    <h2>עוד לא עשיתם קיבוע זכויות?</h2>
+    <p>ההגדלה חלה גם עליכם, כשתעשו אותו. <a href="{{root}}prisha/alut-kibua/">כמה עולה קיבוע זכויות?</a></p>
+  </div>
+</section>
+
+<!-- ========== סיום העמוד ========== -->
+<section class="section cta-end">
+  <div class="wrap narrow center-text ak">
+    <h2>רוצים שנבדוק את התלוש של ינואר?</h2>
+    <p class="sub">שלחו לנו בוואטסאפ את תלוש הפנסיה של ינואר ואת אישור הקיבוע, ונגיד לכם אם הפטור עודכן כמו שצריך.</p>
+    <div class="cta-actions">
+      <a class="btn btn-wa" href="https://wa.me/972525486486" target="_blank" rel="noopener">{{wa_icon}} וואטסאפ</a>
+      <a class="btn btn-ghost btn-call" href="tel:+972525486486">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+        חיוג <span dir="ltr">052-5486486</span>
+      </a>
+    </div>
+    <p class="ak-note"><em>המידע כללי ואינו תחליף לייעוץ. הוראות הדין הן הקובעות.</em></p>
+    <p class="ak-note">עוד באתר: <a href="{{root}}prisha/">פרישה וקיבוע זכויות</a> · <a href="{{root}}prisha/alut-kibua/">כמה עולה קיבוע זכויות?</a> · <a href="{{root}}tiyum-mas/">תיאום מס לשנת 2027</a> · <a href="{{root}}machshevon/kibua/">מחשבון קיבוע הזכויות</a></p>
+  </div>
+</section>

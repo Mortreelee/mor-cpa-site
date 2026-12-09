@@ -510,7 +510,7 @@ p{ margin:0 0 1em; }
 .card-cta p{ color:var(--ink-2); margin-bottom:14px; }
 
 /* ---------- מה אנחנו עושים בשבילך ---------- */
-.what-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.what-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }   /* 6 כרטיסים: 3 + 3 במחשב */
 .what{
   position:relative; overflow:hidden;
   display:flex; flex-direction:column;
@@ -676,6 +676,30 @@ a.what:hover h3{ color:var(--accent); }
     url("assets/alut-kibua.jpg") left center / cover no-repeat,
     var(--bg);
 }
+/* דוח שנתי לפורשים: אישה מסדרת את הקלסרים משמאל, הטקסט מימין */
+.bg-doch-prisha{
+  background:
+    linear-gradient(90deg, rgba(7,11,13,.1) 0%, rgba(7,11,13,.3) 30%, rgba(7,11,13,.78) 50%, rgba(7,11,13,.94) 66%, var(--bg) 100%),
+    linear-gradient(180deg, rgba(7,11,13,.35) 0%, transparent 22%, transparent 72%, var(--bg) 100%),
+    url("assets/doch-prisha.jpg") left center / cover no-repeat,
+    var(--bg);
+}
+/* הפטור שלכם גדל בינואר: צנצנת מטבעות עם צמח משמאל, הטקסט מימין */
+.bg-gidul-ptor{
+  background:
+    linear-gradient(90deg, rgba(7,11,13,.1) 0%, rgba(7,11,13,.3) 30%, rgba(7,11,13,.78) 50%, rgba(7,11,13,.94) 66%, var(--bg) 100%),
+    linear-gradient(180deg, rgba(7,11,13,.35) 0%, transparent 22%, transparent 72%, var(--bg) 100%),
+    url("assets/gidul-ptor.jpg") left center / cover no-repeat,
+    var(--bg);
+}
+/* תיאום מס: מאזניים ליד חלון חורפי משמאל, הטקסט מימין */
+.bg-tiyum-mas{
+  background:
+    linear-gradient(90deg, rgba(7,11,13,.1) 0%, rgba(7,11,13,.3) 30%, rgba(7,11,13,.78) 50%, rgba(7,11,13,.94) 66%, var(--bg) 100%),
+    linear-gradient(180deg, rgba(7,11,13,.35) 0%, transparent 22%, transparent 72%, var(--bg) 100%),
+    url("assets/tiyum-mas.jpg") left center / cover no-repeat,
+    var(--bg);
+}
 /* עמוד המחשבונים: המחשבון והגרפים משמאל, הכותרת צמודה לימין (במקום ממורכזת) */
 .bg-machshevon{
   background:
@@ -688,7 +712,7 @@ a.what:hover h3{ color:var(--accent); }
 .page-hero.bg-machshevon .kc-head > *{ max-width:640px; }
 /* בטלפון הטקסט על כל הרוחב — מחשיכים את כל התמונה */
 @media (max-width:760px){
-  .bg-prisha, .bg-dochot, .bg-atzmaim, .bg-machshevon, .bg-alut-kibua{
+  .bg-prisha, .bg-dochot, .bg-atzmaim, .bg-machshevon, .bg-alut-kibua, .bg-doch-prisha, .bg-gidul-ptor, .bg-tiyum-mas{
     background:
       linear-gradient(180deg, rgba(7,11,13,.78), rgba(7,11,13,.9) 70%, var(--bg)),
       var(--bg-img) center / cover no-repeat,
@@ -699,6 +723,9 @@ a.what:hover h3{ color:var(--accent); }
   .bg-atzmaim{ --bg-img:url("assets/atzmaim.jpg"); }
   .bg-machshevon{ --bg-img:url("assets/machshevon.jpg"); }
   .bg-alut-kibua{ --bg-img:url("assets/alut-kibua.jpg"); }
+  .bg-doch-prisha{ --bg-img:url("assets/doch-prisha.jpg"); }
+  .bg-gidul-ptor{ --bg-img:url("assets/gidul-ptor.jpg"); }
+  .bg-tiyum-mas{ --bg-img:url("assets/tiyum-mas.jpg"); }
   /* עצמאים: מחשיכים פחות, כדי שלחיצת הידיים תיראה גם בטלפון */
   .bg-atzmaim{
     background:
