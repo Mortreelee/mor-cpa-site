@@ -460,6 +460,14 @@ p{ margin:0 0 1em; }
 .prose p{ color:var(--ink-2); font-size:1.05rem; }
 .prose strong{ color:var(--ink); font-weight:700; }
 
+/* מצב קריאה רך במאמרים: רקע אפור־כחלחל בהיר יותר, טקסט גדול ובהיר יותר, יותר ריווח */
+.section:has(.prose){ --ink-2:#CBD5D2; --ink-3:#98A6A3; background:#121B1F; border-block:1px solid rgba(255,255,255,.05); }
+.section.section-alt:has(.prose){ background:#162125; }
+.section:has(.prose) ~ #faq{ --ink-2:#CBD5D2; background:#121B1F; border-block:1px solid rgba(255,255,255,.05); }
+.section .prose p, .section .prose.ak ul, .section .prose.ak ol{ font-size:1.12rem; line-height:1.85; }
+.section .prose h2{ color:#F4F8F7; }
+.section .narrow.prose{ max-width:40rem; }
+
 /* שלושת הערכים בסקשן אודות */
 .values{ list-style:none; margin:26px 0 28px; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
 .values li{
