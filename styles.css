@@ -711,6 +711,14 @@ a.what:hover h3{ color:var(--accent); }
     url("assets/tiyum-mas.jpg") left center / cover no-repeat,
     var(--bg);
 }
+/* הפסדי הון: מטבעות עם חץ אדום וחץ ירוק משמאל, הטקסט מימין */
+.bg-hefsedei-hon{
+  background:
+    linear-gradient(90deg, rgba(7,11,13,.05) 0%, rgba(7,11,13,.25) 32%, rgba(7,11,13,.78) 50%, rgba(7,11,13,.94) 66%, var(--bg) 100%),
+    linear-gradient(180deg, rgba(7,11,13,.3) 0%, transparent 22%, transparent 72%, var(--bg) 100%),
+    url("assets/hefsedei-hon.jpg") left center / cover no-repeat,
+    var(--bg);
+}
 /* עמוד המחשבונים: המחשבון והגרפים משמאל, הכותרת צמודה לימין (במקום ממורכזת) */
 .bg-machshevon{
   background:
@@ -723,7 +731,7 @@ a.what:hover h3{ color:var(--accent); }
 .page-hero.bg-machshevon .kc-head > *{ max-width:640px; }
 /* בטלפון הטקסט על כל הרוחב — מחשיכים את כל התמונה */
 @media (max-width:760px){
-  .bg-prisha, .bg-dochot, .bg-atzmaim, .bg-machshevon, .bg-alut-kibua, .bg-doch-prisha, .bg-gidul-ptor, .bg-tiyum-mas{
+  .bg-prisha, .bg-dochot, .bg-atzmaim, .bg-machshevon, .bg-alut-kibua, .bg-doch-prisha, .bg-gidul-ptor, .bg-tiyum-mas, .bg-hefsedei-hon{
     background:
       linear-gradient(180deg, rgba(7,11,13,.78), rgba(7,11,13,.9) 70%, var(--bg)),
       var(--bg-img) center / cover no-repeat,
@@ -737,6 +745,7 @@ a.what:hover h3{ color:var(--accent); }
   .bg-doch-prisha{ --bg-img:url("assets/doch-prisha.jpg"); }
   .bg-gidul-ptor{ --bg-img:url("assets/gidul-ptor.jpg"); }
   .bg-tiyum-mas{ --bg-img:url("assets/tiyum-mas.jpg"); }
+  .bg-hefsedei-hon{ --bg-img:url("assets/hefsedei-hon.jpg"); }
   /* עצמאים: מחשיכים פחות, כדי שלחיצת הידיים תיראה גם בטלפון */
   .bg-atzmaim{
     background:
