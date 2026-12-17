@@ -554,6 +554,51 @@ p{ margin:0 0 1em; }
 .what .link-arrow{ display:block; }
 .what .link-arrow span{ display:inline-block; }
 
+/* מאמרים ומידע (בדף הבית): מאמר חדש בכרטיס גדול, ארבעה קטנים לצידו */
+.art-grid{ display:grid; grid-template-columns:1.25fr 1fr 1fr; grid-auto-rows:1fr; gap:16px; }
+.art{ position:relative; display:flex; flex-direction:column; overflow:hidden; border-radius:20px; border:1px solid var(--line-2); background:var(--surface); text-decoration:none; color:var(--ink); transition:transform .2s ease, border-color .2s ease; }
+.art:hover{ transform:translateY(-3px); border-color:rgba(47,227,166,.45); }
+.art-img{ display:block; aspect-ratio:16/8; background-size:cover; background-position:left center; position:relative; }
+.art-img::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 45%, rgba(7,11,13,.85)); }
+.art-body{ display:flex; flex-direction:column; gap:8px; padding:16px 18px 18px; flex:1; }
+.art-eb{ font-size:.78rem; font-weight:700; letter-spacing:.02em; color:var(--accent); }
+.art-t{ font-size:1.12rem; font-weight:800; line-height:1.4; }
+.art-more{ margin-top:auto; padding-top:6px; color:var(--accent); font-weight:600; font-size:.95rem; }
+.art-main{ grid-row:span 2; }
+.art-main .art-img{ aspect-ratio:auto; flex:1; min-height:240px; }
+.art-main .art-body{ flex:0 0 auto; }
+.art-main .art-t{ font-size:1.5rem; }
+@media (max-width:980px){ .art-grid{ grid-template-columns:1fr 1fr; grid-auto-rows:auto; } .art-main{ grid-column:1 / -1; grid-row:auto; } .art-main .art-img{ min-height:220px; } }
+@media (max-width:620px){
+  .art-grid{ grid-template-columns:1fr; gap:12px; }
+  .art-grid .art:not(.art-main){ flex-direction:row; }
+  .art-grid .art:not(.art-main) .art-img{ flex:0 0 104px; aspect-ratio:auto; }
+  .art-grid .art:not(.art-main) .art-img::after{ background:linear-gradient(90deg, rgba(7,11,13,.6), transparent 60%); }
+  .art-grid .art:not(.art-main) .art-body{ padding:12px 14px; gap:4px; }
+  .art-grid .art:not(.art-main) .art-t{ font-size:1rem; }
+  .art-main .art-t{ font-size:1.3rem; }
+}
+
+/* עמוד "כדאי לדעת": רשימת מאמרים עם תמונה ותיאור; החדש ראשון ורחב */
+.art-all{ text-align:center; margin:26px 0 0; }
+.art-list{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.art-desc h3.art-t{ margin:0; }
+.art-desc p{ margin:0; color:var(--ink-2); font-size:.98rem; line-height:1.65; }
+.art-wide{ grid-column:1 / -1; flex-direction:row-reverse; }
+.art-wide .art-img{ flex:0 0 48%; aspect-ratio:auto; min-height:280px; }
+.art-wide .art-img::after{ background:linear-gradient(270deg, transparent 55%, rgba(7,11,13,.7)); }
+.art-wide .art-body{ justify-content:center; padding:28px 30px; gap:12px; }
+.art-wide .art-t{ font-size:1.6rem; }
+.art-list + .calc-more{ margin-top:28px; }
+@media (max-width:760px){
+  .art-list{ grid-template-columns:1fr; gap:14px; }
+  .art-wide{ flex-direction:column; }
+  .art-wide .art-img{ flex:none; aspect-ratio:16/8; min-height:0; }
+  .art-wide .art-img::after{ background:linear-gradient(180deg, transparent 45%, rgba(7,11,13,.85)); }
+  .art-wide .art-body{ padding:16px 18px 18px; gap:8px; }
+  .art-wide .art-t{ font-size:1.3rem; }
+}
+
 /* כרטיס שהוא קישור (בדף הבית) */
 a.what{ text-decoration:none; color:inherit; }
 a.what h3{ transition:color .2s ease; }
@@ -1216,11 +1261,21 @@ body.has-chatbot .wa-float{ bottom:92px; }
   .nav a{ padding:9px 10px; font-size:.9rem; }
   .nav a.nav-cta{ padding-inline:16px; }
 }
-/* טאבלט צר: השם הארוך בראש האתר — מצמצמים עוד את התפריט כדי שייכנס */
-@media (max-width:880px) and (min-width:761px){
-  .nav a{ padding:8px 6px; font-size:.84rem; }
-  .nav a.nav-cta{ padding-inline:12px; }
-  .brand-text strong{ font-size:1.12rem; }
+/* טאבלט (761–1000): 7 קישורים לא נכנסים בשורה — עוברים לתפריט ההמבורגר, כמו בטלפון */
+@media (max-width:1000px) and (min-width:761px){
+  .burger{ display:block; }
+  .nav{
+    position:absolute; top:74px; inset-inline:0;
+    flex-direction:column; align-items:stretch; gap:2px;
+    background:rgba(7,11,13,.97);
+    border-bottom:1px solid var(--line);
+    padding:14px 24px 22px;
+    box-shadow:0 20px 40px rgba(0,0,0,.5);
+    display:none;
+  }
+  .nav.open{ display:flex; }
+  .nav a{ padding:13px 14px; font-size:1.02rem; }
+  .nav a.nav-cta{ margin:8px 0 0; text-align:center; padding-inline:22px; }
 }
 
 @media (max-width:760px){
